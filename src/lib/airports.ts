@@ -58,6 +58,15 @@ export const AIRPORTS: Airport[] = [
   { code: "JNB", city: "Joanesburgo", country: "África do Sul" },
 ];
 
+export function airportCity(code: string): string {
+  return AIRPORTS.find((a) => a.code === code)?.city ?? code;
+}
+
+export function googleFlightsUrl(origin: string, destination: string): string {
+  const query = `Flights from ${airportCity(origin)} to ${airportCity(destination)}`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`;
+}
+
 export function searchAirports(query: string): Airport[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];

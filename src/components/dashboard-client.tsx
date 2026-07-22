@@ -11,6 +11,7 @@ import { Fab } from "./fab";
 import { CreateAlertModal } from "./create-alert-modal";
 import { Icon } from "./icon";
 import { useToast } from "./toast";
+import { googleFlightsUrl } from "@/lib/airports";
 import type { DataEngineStatus, FareAlert, MarketIndex, Opportunity, User } from "@/lib/types";
 
 interface DashboardClientProps {
@@ -33,11 +34,8 @@ export function DashboardClient({
   const { showToast } = useToast();
 
   function handlePrimaryAction(alert: FareAlert) {
-    showToast(
-      alert.isPriceHit
-        ? `Abrindo reserva para ${alert.city} por ${alert.currency} ${alert.currentPrice}...`
-        : `Reserva rápida iniciada para ${alert.city}.`
-    );
+    showToast(`Abrindo busca de voos para ${alert.city}...`);
+    window.open(googleFlightsUrl(alert.origin, alert.destination), "_blank", "noopener,noreferrer");
   }
 
   function handleSecondaryAction(alert: FareAlert) {
