@@ -12,11 +12,11 @@ export function ApiStatusCard({ status }: { status: DataEngineStatus }) {
           )}
           <div className="relative bg-secondary w-3 h-3 rounded-full" />
         </div>
-        <span className="font-label-sm text-on-surface font-bold">Live Data Engine</span>
+        <span className="font-label-sm text-on-surface font-bold">Motor de Dados ao Vivo</span>
       </div>
       <div className="space-y-3">
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface-variant">Sources Connected</span>
+          <span className="text-on-surface-variant">Fontes Conectadas</span>
           <span className="font-label-mono text-secondary">
             {status.sourcesConnected}/{status.sourcesTotal}
           </span>
@@ -25,7 +25,7 @@ export function ApiStatusCard({ status }: { status: DataEngineStatus }) {
           <div className="bg-secondary h-full" style={{ width: `${percentConnected}%` }} />
         </div>
         <div className="flex justify-between text-xs">
-          <span className="text-on-surface-variant">Global Latency</span>
+          <span className="text-on-surface-variant">Latência Global</span>
           <span className="font-label-mono text-tertiary">{status.latencyMs}ms</span>
         </div>
       </div>

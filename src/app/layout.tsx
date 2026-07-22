@@ -13,8 +13,8 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "AeroPulse | Dashboard",
-  description: "High-end flight price intelligence dashboard.",
+  title: "AeroPulse | Painel",
+  description: "Painel de inteligência de preços de passagens aéreas.",
 };
 
 export default function RootLayout({
@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geist.variable} dark h-full antialiased`}>
+    <html lang="pt-BR" className={`${inter.variable} ${geist.variable} dark h-full antialiased`}>
       <head>
         {/* Material Symbols isn't available via next/font/google; a direct stylesheet link is the documented App Router pattern for icon fonts. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}

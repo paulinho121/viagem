@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AirportInput } from "./airport-input";
 import { Icon } from "./icon";
 
 interface CreateAlertModalProps {
@@ -28,46 +29,20 @@ export function CreateAlertModal({ onClose, onCreate }: CreateAlertModalProps) {
         className="relative glass-card neon-glow rounded-t-2xl md:rounded-2xl p-6 w-full md:max-w-md bg-surface-container-low"
       >
         <div className="flex justify-between items-center mb-6">
-          <h2 className="font-headline-md text-headline-md">New Price Alert</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-on-surface-variant hover:text-primary">
+          <h2 className="font-headline-md text-headline-md">Novo Alerta de Preço</h2>
+          <button type="button" onClick={onClose} aria-label="Fechar" className="text-on-surface-variant hover:text-primary">
             <Icon name="close" />
           </button>
         </div>
 
         <div className="flex gap-3 mb-4">
-          <div className="flex-1">
-            <label className="block text-xs uppercase text-on-surface-variant mb-1" htmlFor="origin">
-              Origin
-            </label>
-            <input
-              id="origin"
-              value={origin}
-              onChange={(e) => setOrigin(e.target.value)}
-              maxLength={3}
-              placeholder="GRU"
-              required
-              className="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-3 py-2 font-label-mono uppercase text-on-surface focus:outline-none focus:border-secondary-container"
-            />
-          </div>
-          <div className="flex-1">
-            <label className="block text-xs uppercase text-on-surface-variant mb-1" htmlFor="destination">
-              Destination
-            </label>
-            <input
-              id="destination"
-              value={destination}
-              onChange={(e) => setDestination(e.target.value)}
-              maxLength={3}
-              placeholder="LIS"
-              required
-              className="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-3 py-2 font-label-mono uppercase text-on-surface focus:outline-none focus:border-secondary-container"
-            />
-          </div>
+          <AirportInput id="origin" label="Origem" value={origin} onChange={setOrigin} placeholder="GRU" />
+          <AirportInput id="destination" label="Destino" value={destination} onChange={setDestination} placeholder="LIS" />
         </div>
 
         <div className="mb-6">
           <label className="block text-xs uppercase text-on-surface-variant mb-1" htmlFor="targetPrice">
-            Target price (R$)
+            Preço alvo (R$)
           </label>
           <input
             id="targetPrice"
@@ -85,7 +60,7 @@ export function CreateAlertModal({ onClose, onCreate }: CreateAlertModalProps) {
           type="submit"
           className="w-full bg-secondary text-on-secondary-container py-3 rounded-lg font-label-sm hover:brightness-110 transition-all"
         >
-          Create Alert
+          Criar Alerta
         </button>
       </form>
     </div>

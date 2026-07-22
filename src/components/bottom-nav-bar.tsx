@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Icon } from "./icon";
 
 const TABS = [
-  { id: "dashboard", label: "Dashboard", icon: "dashboard" },
-  { id: "search", label: "Search", icon: "travel_explore" },
-  { id: "alerts", label: "Alerts", icon: "notifications_active" },
-  { id: "profile", label: "Profile", icon: "person" },
+  { id: "dashboard", label: "Painel", icon: "dashboard" },
+  { id: "search", label: "Buscar", icon: "travel_explore" },
+  { id: "alerts", label: "Alertas", icon: "notifications_active" },
+  { id: "profile", label: "Perfil", icon: "person" },
 ] as const;
 
 export function BottomNavBar() {

@@ -12,14 +12,14 @@ export function Fab({ onCreateAlert }: FabProps) {
       <button
         type="button"
         onClick={onCreateAlert}
-        aria-label="Create new alert"
+        aria-label="Criar novo alerta"
         className="bg-secondary text-on-secondary w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all neon-glow"
       >
         <Icon name="add" />
       </button>
       <button
         type="button"
-        aria-label="Help"
+        aria-label="Ajuda"
         className="bg-surface-container-highest text-on-surface w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all border border-outline-variant/30"
       >
         <Icon name="help_outline" />

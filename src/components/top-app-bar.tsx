@@ -19,15 +19,15 @@ export function TopAppBar({ user }: { user: User }) {
   async function handleEnablePush() {
     if (pushSubscribed) return;
     if (!isPushSupported()) {
-      showToast("Push notifications are not supported in this browser.");
+      showToast("Notificações push não são suportadas neste navegador.");
       return;
     }
     try {
       await subscribeToPush();
       setPushSubscribed(true);
-      showToast("Notifications enabled. You'll be alerted when a price hits your target.");
+      showToast("Notificações ativadas. Você será avisado quando um preço atingir sua meta.");
     } catch {
-      showToast("Could not enable notifications. Check browser permissions.");
+      showToast("Não foi possível ativar as notificações. Verifique as permissões do navegador.");
     }
   }
 
@@ -48,7 +48,7 @@ export function TopAppBar({ user }: { user: User }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onBlur={() => !query && setSearchOpen(false)}
-            placeholder="Search routes, cities, airlines..."
+            placeholder="Buscar rotas, cidades, companhias..."
             className="flex-1 max-w-md bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary-container"
           />
         )}
@@ -56,7 +56,7 @@ export function TopAppBar({ user }: { user: User }) {
         <div className="flex items-center gap-4 shrink-0">
           <button
             type="button"
-            aria-label={pushSubscribed ? "Notifications enabled" : "Enable notifications"}
+            aria-label={pushSubscribed ? "Notificações ativadas" : "Ativar notificações"}
             onClick={handleEnablePush}
             className={`transition-colors ${
               pushSubscribed ? "text-tertiary" : "text-on-surface-variant hover:text-primary"
@@ -66,7 +66,7 @@ export function TopAppBar({ user }: { user: User }) {
           </button>
           <button
             type="button"
-            aria-label="Search"
+            aria-label="Buscar"
             onClick={() => setSearchOpen((v) => !v)}
             className="text-on-surface-variant hover:text-primary transition-colors"
           >

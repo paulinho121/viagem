@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { AIRPORTS } from "@/lib/airports";
 import { prisma } from "@/lib/db";
 import { refreshAlertPrice } from "@/lib/price-check";
 
@@ -20,14 +21,15 @@ export async function POST(request: Request) {
   }
 
   const count = await prisma.fareAlert.count();
+  const destinationAirport = AIRPORTS.find((a) => a.code === destination);
 
   const alert = await prisma.fareAlert.create({
     data: {
       origin,
       destination,
-      city: destination,
-      country: "",
-      cabinLabel: "Watching",
+      city: destinationAirport?.city ?? destination,
+      country: destinationAirport?.country ?? "",
+      cabinLabel: "Monitorando",
       accent: "primary",
       currentPrice: targetPrice,
       targetPrice,

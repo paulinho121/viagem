@@ -54,7 +54,7 @@ export function AlertCard({ alert, className, onPrimaryAction, onSecondaryAction
         }`}
       >
         <div>
-          <p className="text-xs text-on-surface-variant uppercase">Current</p>
+          <p className="text-xs text-on-surface-variant uppercase">Atual</p>
           <p className={`font-label-mono text-lg ${alert.isPriceHit ? "text-tertiary" : "text-on-surface"}`}>
             {formatPrice(alert.currentPrice, alert.currency)}
           </p>
@@ -63,7 +63,7 @@ export function AlertCard({ alert, className, onPrimaryAction, onSecondaryAction
           <Icon name={alert.isPriceHit ? "check_circle" : trendIcon[alert.trend]} />
         </div>
         <div className="text-right">
-          <p className="text-xs text-on-surface-variant uppercase">Target</p>
+          <p className="text-xs text-on-surface-variant uppercase">Meta</p>
           <p className={`font-label-mono text-lg ${alert.isPriceHit ? "text-on-surface" : "text-tertiary"}`}>
             {formatPrice(alert.targetPrice, alert.currency)}
           </p>
@@ -76,7 +76,7 @@ export function AlertCard({ alert, className, onPrimaryAction, onSecondaryAction
             onClick={() => onPrimaryAction(alert)}
             className="flex-1 border border-secondary text-secondary py-2 rounded-lg font-label-sm hover:bg-secondary/10 transition-all"
           >
-            Expand Track
+            Acompanhar
           </button>
         ) : (
           <>
@@ -87,11 +87,11 @@ export function AlertCard({ alert, className, onPrimaryAction, onSecondaryAction
                 alert.isPriceHit ? "bg-tertiary text-on-tertiary" : "bg-secondary text-on-secondary-container"
               } py-2 rounded-lg font-label-sm hover:brightness-110 transition-all`}
             >
-              {alert.isPriceHit ? "Book Now" : "Quick Book"}
+              {alert.isPriceHit ? "Reservar Agora" : "Reserva Rápida"}
             </button>
             <button
               type="button"
-              aria-label={alert.isPriceHit ? "Share alert" : "Alert settings"}
+              aria-label={alert.isPriceHit ? "Compartilhar alerta" : "Configurações do alerta"}
               onClick={() => onSecondaryAction(alert)}
               className="px-3 border border-outline-variant rounded-lg hover:bg-white/5 transition-colors"
             >
