@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AeroPulse | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(17, 34, 64, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #233554;
+        }
+        .glass-card-hover:hover {
+            background: rgba(21, 31, 55, 0.85);
+            border-color: #00d2ff;
+            transition: all 0.3s ease;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+        .price-gradient {
+            background: linear-gradient(180deg, rgba(0, 210, 255, 0.1) 0%, rgba(0, 210, 255, 0) 100%);
+        }
+        body {
+            background-color: #07122a;
+            color: #d9e2ff;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030d25;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2942;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00d2ff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c5c6cd",
+                      "on-tertiary": "#3a3000",
+                      "on-primary-fixed": "#0d1c32",
+                      "on-tertiary-fixed-variant": "#544600",
+                      "error-container": "#93000a",
+                      "on-surface": "#d9e2ff",
+                      "outline": "#8f9097",
+                      "surface-dim": "#07122a",
+                      "inverse-on-surface": "#263049",
+                      "error": "#ffb4ab",
+                      "background": "#07122a",
+                      "secondary-fixed": "#b6ebff",
+                      "on-error": "#690005",
+                      "surface-container-highest": "#2a344e",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#d9e2ff",
+                      "on-primary-fixed-variant": "#39475f",
+                      "surface": "#07122a",
+                      "surface-container": "#151f37",
+                      "on-secondary-fixed": "#001f28",
+                      "surface-bright": "#2f3952",
+                      "tertiary-fixed": "#ffe16d",
+                      "primary": "#b9c7e4",
+                      "on-primary-container": "#74829d",
+                      "surface-container-low": "#101b33",
+                      "inverse-surface": "#d9e2ff",
+                      "surface-tint": "#b9c7e4",
+                      "tertiary": "#e9c400",
+                      "secondary": "#a5e7ff",
+                      "on-secondary-container": "#00566a",
+                      "secondary-fixed-dim": "#47d6ff",
+                      "inverse-primary": "#515f78",
+                      "on-secondary-fixed-variant": "#004e60",
+                      "surface-container-high": "#1f2942",
+                      "on-tertiary-container": "#4c3f00",
+                      "secondary-container": "#00d2ff",
+                      "tertiary-fixed-dim": "#e9c400",
+                      "surface-container-lowest": "#030d25",
+                      "tertiary-container": "#c9a900",
+                      "primary-fixed-dim": "#b9c7e4",
+                      "on-tertiary-fixed": "#221b00",
+                      "primary-container": "#0a192f",
+                      "on-secondary": "#003543",
+                      "primary-fixed": "#d6e3ff",
+                      "surface-variant": "#2a344e",
+                      "on-primary": "#233148",
+                      "outline-variant": "#44474d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "label-mono": ["Geist"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container/70 backdrop-blur-xl border-b border-outline-variant/20 shadow-md">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">flight_takeoff</span>
+<span class="font-headline-md text-headline-md-mobile md:text-headline-md tracking-tighter text-secondary">AeroPulse</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">search</button>
+<div class="relative">
+<img class="w-10 h-10 rounded-full border-2 border-secondary-container object-cover" data-alt="A professional close-up portrait of a high-net-worth traveler, Alex, with a polished and sophisticated appearance. He is wearing a modern charcoal suit against a background of a luxury private aviation lounge with soft ambient blue lighting. The style is cinematic and high-contrast, fitting a premium digital platform's elite user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPwLG1NuTw_XR8ylddayXbvTMZqHFS67Y-EZtw2IMxLSfsYEsb4SaDh88WSN0x-MN_oiLTCxdaD8iZ9O-70F614ayos7xJHVLcV-q8ciPqBMxt3PgOJXmJskIJJw6_4wDFANuKYfrZN9y7wnOYKD3l3d5B3kGInU2xnXq5yR_HUI6D1xJJhFt1RGO5BfJzxRVAHhzvLJThN46DL310L1glbayLLzsL9BrAzY1cBpYDDGM9ChzlprNz7g"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary rounded-full border-2 border-surface shadow-sm"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="mt-24 mb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Greeting Section -->
+<section class="mb-10">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-2">
+                Good evening, Alex.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Ready for your next flight? <span class="text-secondary font-medium">3 opportunities match your criteria today.</span>
+</p>
+</section>
+<!-- Active Alerts Carousel -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+                        Active Alerts
+                    </h2>
+<p class="text-on-surface-variant font-label-sm">Real-time monitoring of your watched routes</p>
+</div>
+<button class="text-secondary font-label-sm flex items-center gap-1 hover:underline">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter overflow-x-auto pb-4">
+<!-- Alert Card 1 -->
+<div class="glass-card rounded-xl p-6 border-l-4 border-secondary relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-6xl">travel_explore</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant">GRU → LIS</span>
+<span class="font-headline-md text-headline-md">Lisbon, PT</span>
+</div>
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Business</span>
+</div>
+<div class="flex justify-between items-center mt-6 p-3 bg-surface-container-lowest rounded-lg">
+<div>
+<p class="text-xs text-on-surface-variant uppercase">Current</p>
+<p class="font-label-mono text-lg text-on-surface">R$ 4.200</p>
+</div>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined">trending_down</span>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant uppercase">Target</p>
+<p class="font-label-mono text-lg text-tertiary">R$ 3.800</p>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-secondary text-on-secondary-container py-2 rounded-lg font-label-sm hover:brightness-110 transition-all">Quick Book</button>
+<button class="px-3 border border-outline-variant rounded-lg hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-sm">settings</span>
+</button>
+</div>
+</div>
+<!-- Alert Card 2 -->
+<div class="glass-card rounded-xl p-6 border-l-4 border-tertiary relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-6xl">airplane_ticket</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant">JFK → HND</span>
+<span class="font-headline-md text-headline-md">Tokyo, JP</span>
+</div>
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Price Hit</span>
+</div>
+<div class="flex justify-between items-center mt-6 p-3 bg-surface-container-lowest rounded-lg neon-glow">
+<div>
+<p class="text-xs text-on-surface-variant uppercase">Current</p>
+<p class="font-label-mono text-lg text-tertiary">R$ 5.150</p>
+</div>
+<div class="flex items-center text-tertiary animate-pulse">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant uppercase">Target</p>
+<p class="font-label-mono text-lg text-on-surface">R$ 5.200</p>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-tertiary text-on-tertiary py-2 rounded-lg font-label-sm hover:brightness-110 transition-all">Book Now</button>
+<button class="px-3 border border-outline-variant rounded-lg hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-sm">share</span>
+</button>
+</div>
+</div>
+<!-- Alert Card 3 -->
+<div class="glass-card rounded-xl p-6 border-l-4 border-primary/30 relative overflow-hidden group hidden lg:block">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-6xl">map</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant">LHR → DXB</span>
+<span class="font-headline-md text-headline-md">Dubai, UAE</span>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Economy+</span>
+</div>
+<div class="flex justify-between items-center mt-6 p-3 bg-surface-container-lowest rounded-lg">
+<div>
+<p class="text-xs text-on-surface-variant uppercase">Current</p>
+<p class="font-label-mono text-lg text-on-surface">R$ 3.100</p>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined">trending_flat</span>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant uppercase">Target</p>
+<p class="font-label-mono text-lg text-on-surface">R$ 2.800</p>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 border border-secondary text-secondary py-2 rounded-lg font-label-sm hover:bg-secondary/10 transition-all">Expand Track</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Opportunities & Analytics -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Price Opportunities (2/3 width) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md">Price Opportunities</h2>
+<span class="bg-secondary-container/20 text-secondary-container px-4 py-1 rounded-full font-label-sm border border-secondary-container/30">High Conviction</span>
+</div>
+<div class="space-y-4">
+<!-- Opp 1 -->
+<div class="glass-card glass-card-hover rounded-xl p-4 flex flex-col md:flex-row items-center gap-6 group">
+<div class="w-full md:w-32 h-20 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic wide-angle photograph of the Paris skyline featuring the Eiffel Tower at dusk. The sky is a deep indigo with vibrant orange and pink highlights. The lighting is sophisticated and professional, emphasizing a luxury travel destination with a modern, clean aesthetic in line with the dark mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJCvIYk_G1L0KhK8cfRXibUhCKlsmWVGN6QfQ89qhl30haFoY149R8Ijn_tA6hCoX9RahZAP92b4y1RMSDMb9Ansu0BjlZXwFnBPXjWubo0ZLBB_OuS7b6hxzK0_R3W0a3SMJyDokqOAhPeKVbmVYV0lb9ob6daeX0GWrDbE-RS7pcNq4_ttVCUpQGSwlLORt1FmwW3bACJXppGBm5spy7kpl8SFKfX4Iu_N7PrLdjTwm54tGVOeO8pQ"/>
+</div>
+<div class="flex-1 w-full text-center md:text-left">
+<h3 class="font-body-lg font-bold text-on-surface">Paris Express Deal</h3>
+<p class="text-sm text-on-surface-variant">Air France • Non-stop • Business</p>
+</div>
+<div class="flex flex-col items-center md:items-end w-full md:w-auto">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs line-through text-on-surface-variant">R$ 8.400</span>
+<span class="bg-tertiary text-on-tertiary px-2 py-0.5 rounded text-xs font-bold">-42%</span>
+</div>
+<p class="font-label-mono text-2xl text-secondary">R$ 4.872</p>
+</div>
+<button class="w-full md:w-auto material-symbols-outlined bg-surface-container-high p-4 rounded-xl group-hover:bg-secondary group-hover:text-on-secondary transition-all">chevron_right</button>
+</div>
+<!-- Opp 2 -->
+<div class="glass-card glass-card-hover rounded-xl p-4 flex flex-col md:flex-row items-center gap-6 group">
+<div class="w-full md:w-32 h-20 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A vibrant and colorful photograph of a bustling Tokyo street at night, filled with neon signs in electric blue and magenta. The image is crisp and high-resolution, capturing the dynamic energy of a top-tier travel destination. The lighting and color palette are chosen to complement the futuristic, data-rich AeroPulse dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoLY_mR1TyOOWVpDn_g2nWvbkF_sJ6QAx5DYbxpJtx-undNTGrSJmMYk0miVvbEKjw9rqRg4pDh-2Wjv1Oov-NVEVOVVn0RtosRSDLhMUUNjzJ8PgapMdHBMjvUuDyV8ozM4SVXg5cgs0_HbfIKgRRr5F2B-CXTqACruj9lHi2ohAl00dpFM7XoZgo6Ypwu2T25vu-UVn5wB8-RK-3bpwEOzIELPt3B30E54-q65Vlt57e12wqRZtAeA"/>
+</div>
+<div class="flex-1 w-full text-center md:text-left">
+<h3 class="font-body-lg font-bold text-on-surface">Tokyo Sakura Route</h3>
+<p class="text-sm text-on-surface-variant">ANA • 1 Stop • Economy</p>
+</div>
+<div class="flex flex-col items-center md:items-end w-full md:w-auto">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs line-through text-on-surface-variant">R$ 7.200</span>
+<span class="bg-tertiary text-on-tertiary px-2 py-0.5 rounded text-xs font-bold">-25%</span>
+</div>
+<p class="font-label-mono text-2xl text-secondary">R$ 5.400</p>
+</div>
+<button class="w-full md:w-auto material-symbols-outlined bg-surface-container-high p-4 rounded-xl group-hover:bg-secondary group-hover:text-on-secondary transition-all">chevron_right</button>
+</div>
+</div>
+</div>
+<!-- Side Cards (1/3 width) -->
+<div class="flex flex-col gap-gutter">
+<!-- Market Index Card -->
+<div class="glass-card rounded-xl p-6 price-gradient">
+<h3 class="font-label-sm text-on-surface-variant mb-4 uppercase">Market Volatility Index</h3>
+<div class="flex items-end justify-between mb-2">
+<span class="text-4xl font-bold text-on-surface">8.4</span>
+<span class="text-tertiary flex items-center text-sm font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +1.2%
+                        </span>
+</div>
+<div class="w-full h-16 mt-4">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 30">
+<path class="animate-pulse" d="M0 25 Q 10 20, 20 22 T 40 10 T 60 15 T 80 5 T 100 2" fill="none" stroke="#00d2ff" stroke-width="2"></path>
+<circle cx="100" cy="2" fill="#e9c400" r="3"></circle>
+</svg>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Optimal booking window: <span class="text-on-surface font-bold">Next 48h</span></p>
+</div>
+<!-- API Connectivity Card -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex items-center gap-3 mb-4">
+<div class="relative w-3 h-3">
+<div class="absolute inset-0 bg-secondary rounded-full animate-ping opacity-75"></div>
+<div class="relative bg-secondary w-3 h-3 rounded-full"></div>
+</div>
+<span class="font-label-sm text-on-surface font-bold">Live Data Engine</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Sources Connected</span>
+<span class="font-label-mono text-secondary">24/24</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-full"></div>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Global Latency</span>
+<span class="font-label-mono text-tertiary">142ms</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full rounded-t-xl z-50 bg-surface-container-low/80 backdrop-blur-2xl border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,210,255,0.1)] md:hidden">
+<div class="flex justify-around items-center w-full px-4 py-2 pb-safe">
+<!-- Dashboard Active -->
+<a class="flex flex-col items-center justify-center bg-secondary-container/50 text-on-secondary-container rounded-xl px-4 py-1 Active: scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Search -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/80 hover:bg-primary-container/30 transition-colors" href="#">
+<span class="material-symbols-outlined">travel_explore</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/80 hover:bg-primary-container/30 transition-colors" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/80 hover:bg-primary-container/30 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Desktop Navigation Complement (Hidden on mobile) -->
+<div class="hidden md:flex fixed bottom-8 right-8 z-50 flex-col gap-4">
+<button class="bg-secondary text-on-secondary w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all neon-glow">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-surface-container-highest text-on-surface w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all border border-outline-variant/30">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<script>
+        // Simple interaction for cards
+        document.querySelectorAll('.glass-card-hover').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Pulsing dot logic
+        const statusDot = document.querySelector('.animate-pulse');
+        if(statusDot) {
+            setInterval(() => {
+                statusDot.style.opacity = statusDot.style.opacity === '0.5' ? '1' : '0.5';
+            }, 1000);
+        }
+    </script>
+</body></html>
